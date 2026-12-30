@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinh's Space Rocks</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #10182b 0%, #05070e 70%);
+      color: #e6f1ff;
+      font-family: "Courier New", Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 500px;
+      max-width: 100%;
+    }
+
+    .badge {
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      color: #5eead4;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      background: #162238;
+      color: #e6f1ff;
+      border: 1px solid #2d4263;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: #1f304d;
+      border-color: #5eead4;
+    }
+
+    .stage-wrap {
+      position: relative;
+      border: 2px solid #2d4263;
+      border-radius: 8px;
+      box-shadow: 0 0 32px rgba(94, 234, 212, 0.12), 0 18px 40px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      background: #000;
+    }
+
+    canvas {
+      display: block;
+      width: 500px;
+      height: 500px;
+      max-width: 92vw;
+      max-height: 92vw;
+      image-rendering: auto;
+    }
+
+    .footer {
+      font-size: 12px;
+      color: #8ea4c8;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="badge">Vinh's Space Rocks</div>
+    <div class="controls-bar">
+      <button id="muteBtn" type="button">Sound: ON</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="gameCanvas" width="500" height="500" tabindex="0"></canvas>
+  </div>
+
+  <div class="footer">
+    <strong>UP / W</strong>: Thrust &nbsp;|&nbsp;
+    <strong>LEFT / RIGHT (A/D)</strong>: Rotate &nbsp;|&nbsp;
+    <strong>SPACE</strong>: Shoot &nbsp;|&nbsp;
+    <strong>ENTER</strong>: Start / Restart
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
